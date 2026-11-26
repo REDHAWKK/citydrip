@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import DripButton from './DripButton.jsx'
 import Footer from './Footer.jsx'
 import NavBar from './NavBar.jsx'
 import { updateSeo } from './seo.js'
@@ -63,10 +63,9 @@ function AboutPage({ cartCount, onBagOpen }) {
             From Lagos to everywhere, our first drop is made for the ones
             turning ordinary moments into their own main character scene.
           </p>
-          <a className="pill-button dark-button" href="/shop">
+          <DripButton href="/shop">
             Explore the first drop
-            <ArrowUpRight size={18} />
-          </a>
+          </DripButton>
         </div>
       </section>
       <section className="about-values">

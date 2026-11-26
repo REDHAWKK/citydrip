@@ -10,6 +10,7 @@ import AboutPage from './AboutPage.jsx'
 import CartDrawer from './CartDrawer.jsx'
 import { formatPrice, products } from './catalogue.js'
 import Footer from './Footer.jsx'
+import DripButton from './DripButton.jsx'
 import NavBar from './NavBar.jsx'
 import ProductGrid from './ProductGrid.jsx'
 import ProductPage from './ProductPage.jsx'
@@ -214,7 +215,7 @@ function App() {
   }
 
   return (
-    <main className="site-shell">
+    <main className={`site-shell home-entrance${showLoader ? ' is-loading' : ' is-ready'}`}>
       {showLoader && (
         <div
           className={`brand-loader${heroImageLoaded && loaderMinimumElapsed ? ' is-exiting' : ''}`}
@@ -235,16 +236,12 @@ function App() {
         <div className="hero-noise" />
         <div className="hero-copy">
           <p className="eyebrow light">City Drip / Lagos, NG</p>
-          <h1>
-            Wear Your
-            <br />
-            <em>Energy.</em>
+          <h1 className="hero-headline">
+            <span className="hero-headline-lead">Wear Your</span>
+            <em className="hero-headline-energy">Energy.</em>
           </h1>
           <p className="hero-intro">Premium streetwear for people who make the city look better.</p>
-          <a className="pill-button dark-button" href="/shop">
-            Shop the drop
-            <ArrowUpRight size={18} />
-          </a>
+          <DripButton href="/shop">Go to shop</DripButton>
         </div>
         <div className="hero-product" aria-label="Orange City Drip tracksuit product visual">
           <img
@@ -273,21 +270,15 @@ function App() {
               Pick your <em>piece.</em>
             </h2>
           </div>
-          <p className="section-note">
-            Built for the city.
-            <br />
-            Styled by you.
-          </p>
         </div>
         <ProductGrid
           activeCategory={activeCategory}
           onCategoryChange={setActiveCategory}
           onAddToCart={addToCart}
         />
-        <a className="text-link" href="/shop">
+        <DripButton className="drip-button-centered" href="/shop">
           View all pieces
-          <ChevronRight size={18} />
-        </a>
+        </DripButton>
       </section>
 
       <section className="world-section" id="world">
@@ -300,10 +291,9 @@ function App() {
             We make clothes for the ones who bring the flavour. Loud colour,
             clean cuts, unmistakable presence. From Lagos to everywhere.
           </p>
-          <a className="pill-button light-button" href="/about">
+          <DripButton className="drip-button-light" href="/about">
             Meet the brand
-            <ArrowUpRight size={18} />
-          </a>
+          </DripButton>
         </div>
         <div className="world-mark" aria-label="City Drip campaign in Lagos">
           {liveImages.map((image, index) => (

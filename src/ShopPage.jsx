@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import DripButton from './DripButton.jsx'
 import Footer from './Footer.jsx'
 import NavBar from './NavBar.jsx'
 import ProductGrid from './ProductGrid.jsx'
@@ -69,10 +69,9 @@ function ShopPage({ cartCount, onBagOpen, onAddToCart }) {
           onCategoryChange={setActiveCategory}
           onAddToCart={onAddToCart}
         />
-        <a className="text-link" href="/about">
+        <DripButton className="drip-button-centered" href="/about">
           Learn about the brand
-          <ArrowUpRight size={18} />
-        </a>
+        </DripButton>
       </section>
       <Footer />
     </main>

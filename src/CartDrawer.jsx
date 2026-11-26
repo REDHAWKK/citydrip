@@ -1,13 +1,20 @@
 import { ArrowUpRight, Minus, Plus, ShoppingBag, X } from 'lucide-react'
 import { formatPrice } from './catalogue.js'
+import DripButton from './DripButton.jsx'
 
 function CartDrawer({ cart, cartCount, cartTotal, open, onClose, onUpdateQuantity, onWhatsappOrder, onEmptyBag }) {
-  if (!open) return null
-
   return (
-    <div className="drawer-backdrop" onClick={onClose}>
+    <div
+      className={`drawer-backdrop${open ? ' is-open' : ''}`}
+      onClick={onClose}
+      inert={!open}
+      aria-hidden={!open}
+    >
       <aside
         className="cart-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Your bag"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="drawer-heading">
@@ -83,10 +90,9 @@ function CartDrawer({ cart, cartCount, cartTotal, open, onClose, onUpdateQuantit
               <span>Total</span>
               <strong>{formatPrice(cartTotal)}</strong>
             </div>
-            <button className="whatsapp-button" onClick={onWhatsappOrder}>
+            <DripButton className="drip-button-checkout" onClick={onWhatsappOrder}>
               Continue on WhatsApp
-              <ArrowUpRight size={18} />
-            </button>
+            </DripButton>
             <a className="continue-shopping" href="/shop" onClick={onClose}>
               Continue shopping
               <ArrowUpRight size={16} />
