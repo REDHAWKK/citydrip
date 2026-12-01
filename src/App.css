@@ -1,5 +1,66 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
 @import url('https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap');
+
+.whatsapp-chat {
+    align-items: center;
+    background: var(--ink);
+    border: 1px solid var(--orange);
+    border-radius: 18px;
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 6px 24px rgba(0,0,0,.2);
+    color: var(--milk);
+    display: flex;
+    height: 56px;
+    justify-content: flex-end;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    position: fixed;
+    right: calc(22px + env(safe-area-inset-right, 0px));
+    text-decoration: none;
+    width: 56px;
+    transition: width .65s cubic-bezier(.22,1,.36,1);
+    z-index: 10;
+}
+.whatsapp-chat-label {
+    flex: 0 0 150px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    padding-left: 18px;
+    white-space: nowrap;
+}
+.whatsapp-chat-label span {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: .85;
+}
+.whatsapp-chat-icon {
+    color: var(--orange);
+    display: grid;
+    flex: 0 0 54px;
+    height: 54px;
+    place-items: center;
+}
+.whatsapp-chat.is-expanded,
+.whatsapp-chat:hover,
+.whatsapp-chat:focus-within {
+    width: 206px;
+}
+.whatsapp-chat:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 4px;
+}
+body:has(.home-entrance.is-loading) .whatsapp-chat {
+    visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp-chat {
+        transition: none;
+        width: 206px;
+    }
+}
 .empty-bag-button {
     background: transparent;
     border: 1px solid var(--ink);
@@ -2472,4 +2533,27 @@ footer {
 .drip-button-checkout .drip-button-stitch {
     flex-shrink: 0;
     margin-left: auto;
+}
+.drip-button::after {
+    background: linear-gradient(105deg, transparent 25%, rgba(255,248,239,.12) 40%, rgba(255,248,239,.42) 50%, rgba(255,248,239,.12) 60%, transparent 75%);
+    content: '';
+    inset: -30% -50%;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transform: translateX(-80%);
+}
+.drip-button.is-glimmering::after {
+    animation: drip-button-glimmer .9s ease-in-out both;
+}
+.drip-button-light::after {
+    background: linear-gradient(105deg, transparent 25%, rgba(255,90,0,.1) 40%, rgba(255,90,0,.3) 50%, rgba(255,90,0,.1) 60%, transparent 75%);
+}
+@keyframes drip-button-glimmer {
+    0% { opacity: 0; transform: translateX(-80%); }
+    15%, 80% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(80%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .drip-button.is-glimmering::after { animation: none; }
 }
